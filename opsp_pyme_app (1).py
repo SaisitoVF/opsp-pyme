@@ -29,7 +29,9 @@ st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
     .stApp { background: linear-gradient(160deg, #0b1120 0%, #111827 50%, #0f172a 100%); color: #e5e7eb; font-family: 'Inter', system-ui, sans-serif; }
-    .main .block-container { padding-top: 2rem; animation: fadeIn 0.6s ease-out; }
+    header[data-testid="stHeader"] { visibility: hidden; height: 0; }
+    .main .block-container { padding-top: 0.5rem !important; }
+    div[data-testid="stVerticalBlock"] > div:first-child { margin-top: 0 !important; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     h1, h2, h3, h4 { font-family: 'Inter', sans-serif !important; font-weight: 600 !important; }
     [data-testid="stSidebar"] { background: #0f172a; border-right: 1px solid #1e293b; }
@@ -67,17 +69,20 @@ st.markdown("""
 
 # Menú de inicio
 if st.session_state.mostrar_inicio:
-    st.markdown('<div class="welcome-box">', unsafe_allow_html=True)
-    st.markdown("# 📊 OPSP-Pyme")
-    st.markdown("### Optimizador de Presupuestos para Proyectos de Software en Pymes")
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown("**Institución:** INACAP  ·  **Carrera:** Analista Programador")
-    st.markdown("**Asignatura:** Funciones y Matrices")
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown("**Integrantes:** Thomas Vergara Fuentes · Tomas Moreno · Rigoberto Painel")
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown("*Funciones cuadráticas · Sucesiones · Matrices de escenarios*")
-    st.markdown('</div>', unsafe_allow_html=True)
+    st.markdown("""
+    <div style="text-align: center; padding: 2rem 1rem 1rem 1rem;">
+        <h1 style="font-size: 2.8rem; margin-bottom: 0.3rem;">📊 OPSP-Pyme</h1>
+        <h3 style="font-weight: 400; color: #cbd5e1; margin-top: 0;">Optimizador de Presupuestos para Proyectos de Software en Pymes</h3>
+        <br>
+        <p><strong>Institución:</strong> INACAP &nbsp;·&nbsp; <strong>Carrera:</strong> Analista Programador</p>
+        <p><strong>Asignatura:</strong> Funciones y Matrices</p>
+        <br>
+        <p><strong>Integrantes:</strong> Thomas Vergara Fuentes · Tomas Moreno · Rigoberto Painel</p>
+        <br>
+        <p style="font-style: italic; color: #94a3b8;">Funciones cuadráticas · Sucesiones · Matrices de escenarios</p>
+    </div>
+    """, unsafe_allow_html=True)
+
     st.markdown("<br>", unsafe_allow_html=True)
     c1, c2, c3 = st.columns([1, 1.4, 1])
     with c2:
