@@ -84,51 +84,6 @@ TRADUCCIONES = {
         "idioma": "🌐 Language"
     }
 }
-    "Español": {
-        "titulo": "OPSP-Pyme", "subtitulo": "Optimizador de Presupuestos para Proyectos de Software en Pymes",
-        "institucion": "Institución: INACAP · Carrera: Analista Programador",
-        "asignatura": "Asignatura: Funciones y Matrices",
-        "integrantes": "Integrantes: Thomas Vergara Fuentes · Tomas Moreno · Rigoberto Painel",
-        "modelo": "Funciones cuadráticas · Sucesiones · Matrices de escenarios",
-        "iniciar": "🚀 Iniciar aplicación", "guia": "📖 Ver guía rápida",
-        "menu": "🏠 Menú", "guia_btn": "📖 Guía",
-        "presets": "💾 Presets", "nombre_preset": "Nombre del preset",
-        "guardar": "Guardar configuración actual", "cargar": "Cargar preset",
-        "moneda": "💱 Moneda", "seleccione_moneda": "Seleccione la moneda",
-        "parametros": "⚙️ Parámetros", "cf": "Costos fijos (Cf)", "cv": "Tarifa por hora (cv)",
-        "k": "Factor de complejidad base (k)", "horas": "Horas estimadas (base)",
-        "devs": "Número de desarrolladores", "semanas": "Semanas / sprints",
-        "imprevistos": "Imprevistos (%)", "crecimiento": "Crecimiento semanal (%)",
-        "sucesion": "Tipo de sucesión", "aritmetica": "Aritmética", "geometrica": "Geométrica",
-        "costo_base": "Costo Base", "horas_base": "Horas Base", "desarrolladores": "Desarrolladores",
-        "k_efectivo": "k efectivo", "tab_curva": "📈 Curva", "tab_escenarios": "📊 Escenarios y Desvío",
-        "tab_proyeccion": "📅 Proyección", "tab_desglose": "🔍 Desglose", "tab_ahorro": "⏱️ Ahorro de Tiempo",
-        "idioma": "🌐 Idioma"
-    },
-    "English": {
-        "titulo": "OPSP-Pyme", "subtitulo": "Software Project Budget Optimizer for SMEs",
-        "institucion": "Institution: INACAP · Career: Programming Analyst",
-        "asignatura": "Subject: Functions and Matrices",
-        "integrantes": "Team: Thomas Vergara Fuentes · Tomas Moreno · Rigoberto Painel",
-        "modelo": "Quadratic functions · Sequences · Scenario matrices",
-        "iniciar": "🚀 Start application", "guia": "📖 Quick guide",
-        "menu": "🏠 Menu", "guia_btn": "📖 Guide",
-        "presets": "💾 Presets", "nombre_preset": "Preset name",
-        "guardar": "Save current configuration", "cargar": "Load preset",
-        "moneda": "💱 Currency", "seleccione_moneda": "Select currency",
-        "parametros": "⚙️ Parameters", "cf": "Fixed costs (Cf)", "cv": "Hourly rate (cv)",
-        "k": "Base complexity factor (k)", "horas": "Estimated hours (base)",
-        "devs": "Number of developers", "semanas": "Weeks / sprints",
-        "imprevistos": "Contingency (%)", "crecimiento": "Weekly growth (%)",
-        "sucesion": "Sequence type", "aritmetica": "Arithmetic", "geometrica": "Geometric",
-        "costo_base": "Base Cost", "horas_base": "Base Hours", "desarrolladores": "Developers",
-        "k_efectivo": "Effective k", "tab_curva": "📈 Curve", "tab_escenarios": "📊 Scenarios & Deviation",
-        "tab_proyeccion": "📅 Projection", "tab_desglose": "🔍 Breakdown", "tab_ahorro": "⏱️ Time Savings",
-        "idioma": "🌐 Language"
-    },
-}
-
-}
 
 st.set_page_config(page_title="OPSP-Pyme", page_icon="📊", layout="wide", initial_sidebar_state="expanded")
 
