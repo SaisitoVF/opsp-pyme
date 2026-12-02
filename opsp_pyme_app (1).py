@@ -47,12 +47,96 @@ TRADUCCIONES = {
         "tab_proyeccion": "📅 Projection", "tab_desglose": "🔍 Breakdown", "tab_ahorro": "⏱️ Time Savings",
         "idioma": "🌐 Language"
     },
-    "中文": {"titulo": "OPSP-Pyme", "subtitulo": "中小企业软件项目预算优化器", "institucion": "机构：INACAP", "asignatura": "函数与矩阵", "integrantes": "团队成员", "modelo": "二次函数 · 数列 · 情景", "iniciar": "🚀 启动", "guia": "📖 指南", "menu": "🏠 菜单", "guia_btn": "📖 指南", "presets": "💾 预设", "nombre_preset": "名称", "guardar": "保存", "cargar": "加载", "moneda": "💱 货币", "seleccione_moneda": "选择货币", "parametros": "⚙️ 参数", "cf": "固定成本", "cv": "小时费率", "k": "复杂度因子", "horas": "预计小时", "devs": "开发人员", "semanas": "周数", "imprevistos": "意外 (%)", "crecimiento": "周增长 (%)", "sucesion": "数列类型", "aritmetica": "等差", "geometrica": "等比", "costo_base": "基准成本", "horas_base": "基准小时", "desarrolladores": "开发人员", "k_efectivo": "有效k", "tab_curva": "📈 曲线", "tab_escenarios": "📊 情景", "tab_proyeccion": "📅 预测", "tab_desglose": "🔍 明细", "tab_ahorro": "⏱️ 节省", "idioma": "🌐 语言"},
-    "हिन्दी": {"titulo": "OPSP-Pyme", "subtitulo": "एसएमई बजट ऑप्टिमाइज़र", "institucion": "INACAP", "asignatura": "फलन और मैट्रिक्स", "integrantes": "टीम", "modelo": "द्विघात · अनुक्रम", "iniciar": "🚀 शुरू", "guia": "📖 गाइड", "menu": "🏠 मेनू", "guia_btn": "📖 गाइड", "presets": "💾 प्रीसेट", "nombre_preset": "नाम", "guardar": "सहेजें", "cargar": "लोड", "moneda": "💱 मुद्रा", "seleccione_moneda": "मुद्रा चुनें", "parametros": "⚙️ पैरामीटर", "cf": "निश्चित लागत", "cv": "प्रति घंटा", "k": "जटिलता", "horas": "घंटे", "devs": "डेवलपर्स", "semanas": "सप्ताह", "imprevistos": "आकस्मिक (%)", "crecimiento": "वृद्धि (%)", "sucesion": "अनुक्रम", "aritmetica": "अंकगणितीय", "geometrica": "ज्यामितीय", "costo_base": "लागत", "horas_base": "घंटे", "desarrolladores": "डेवलपर्स", "k_efectivo": "k", "tab_curva": "📈 वक्र", "tab_escenarios": "📊 परिदृश्य", "tab_proyeccion": "📅 प्रक्षेपण", "tab_desglose": "🔍 विवरण", "tab_ahorro": "⏱️ बचत", "idioma": "🌐 भाषा"},
-    "العربية": {"titulo": "OPSP-Pyme", "subtitulo": "محسن الميزانية", "institucion": "INACAP", "asignatura": "الدوال", "integrantes": "الفريق", "modelo": "دوال تربيعية", "iniciar": "🚀 بدء", "guia": "📖 دليل", "menu": "🏠 قائمة", "guia_btn": "📖 دليل", "presets": "💾 إعدادات", "nombre_preset": "الاسم", "guardar": "حفظ", "cargar": "تحميل", "moneda": "💱 عملة", "seleccione_moneda": "اختر العملة", "parametros": "⚙️ معاملات", "cf": "تكاليف ثابتة", "cv": "سعر الساعة", "k": "عامل", "horas": "ساعات", "devs": "مطورون", "semanas": "أسابيع", "imprevistos": "طوارئ (%)", "crecimiento": "نمو (%)", "sucesion": "نوع", "aritmetica": "حسابية", "geometrica": "هندسية", "costo_base": "التكلفة", "horas_base": "ساعات", "desarrolladores": "مطورون", "k_efectivo": "k", "tab_curva": "📈 منحنى", "tab_escenarios": "📊 سيناريوهات", "tab_proyeccion": "📅 إسقاط", "tab_desglose": "🔍 تفصيل", "tab_ahorro": "⏱️ توفير", "idioma": "🌐 لغة"},
-    "Français": {"titulo": "OPSP-Pyme", "subtitulo": "Optimiseur de budgets PME", "institucion": "INACAP", "asignatura": "Fonctions et Matrices", "integrantes": "Équipe", "modelo": "Fonctions quadratiques", "iniciar": "🚀 Démarrer", "guia": "📖 Guide", "menu": "🏠 Menu", "guia_btn": "📖 Guide", "presets": "💾 Préréglages", "nombre_preset": "Nom", "guardar": "Enregistrer", "cargar": "Charger", "moneda": "💱 Devise", "seleccione_moneda": "Sélectionner", "parametros": "⚙️ Paramètres", "cf": "Coûts fixes", "cv": "Tarif horaire", "k": "Facteur", "horas": "Heures", "devs": "Développeurs", "semanas": "Semaines", "imprevistos": "Imprévus (%)", "crecimiento": "Croissance (%)", "sucesion": "Type", "aritmetica": "Arithmétique", "geometrica": "Géométrique", "costo_base": "Coût base", "horas_base": "Heures", "desarrolladores": "Développeurs", "k_efectivo": "k", "tab_curva": "📈 Courbe", "tab_escenarios": "📊 Scénarios", "tab_proyeccion": "📅 Projection", "tab_desglose": "🔍 Détail", "tab_ahorro": "⏱️ Gain", "idioma": "🌐 Langue"},
-    "বাংলা": {"titulo": "OPSP-Pyme", "subtitulo": "বাজেট অপটিমাইজার", "institucion": "INACAP", "asignatura": "ফাংশন", "integrantes": "টিম", "modelo": "দ্বিঘাত ফাংশন", "iniciar": "🚀 শুরু", "guia": "📖 গাইড", "menu": "🏠 মেনু", "guia_btn": "📖 গাইড", "presets": "💾 প্রিসেট", "nombre_preset": "নাম", "guardar": "সংরক্ষণ", "cargar": "লোড", "moneda": "💱 মুদ্রা", "seleccione_moneda": "নির্বাচন", "parametros": "⚙️ প্যারামিটার", "cf": "স্থির খরচ", "cv": "প্রতি ঘণ্টা", "k": "ফ্যাক্টর", "horas": "ঘণ্টা", "devs": "ডেভেলপার", "semanas": "সপ্তাহ", "imprevistos": "অপ্রত্যাশিত (%)", "crecimiento": "বৃদ্ধি (%)", "sucesion": "ধরন", "aritmetica": "গাণিতিক", "geometrica": "জ্যামিতিক", "costo_base": "খরচ", "horas_base": "ঘণ্টা", "desarrolladores": "ডেভেলপার", "k_efectivo": "k", "tab_curva": "📈 বক্র", "tab_escenarios": "📊 দৃশ্য", "tab_proyeccion": "📅 প্রক্ষেপ", "tab_desglose": "🔍 বিবরণ", "tab_ahorro": "⏱️ সাশ্রয়", "idioma": "🌐 ভাষা"},
-    "Português": {"titulo": "OPSP-Pyme", "subtitulo": "Otimizador de Orçamentos PME", "institucion": "INACAP", "asignatura": "Funções e Matrizes", "integrantes": "Equipe", "modelo": "Funções quadráticas", "iniciar": "🚀 Iniciar", "guia": "📖 Guia", "menu": "🏠 Menu", "guia_btn": "📖 Guia", "presets": "💾 Predefinições", "nombre_preset": "Nome", "guardar": "Salvar", "cargar": "Carregar", "moneda": "💱 Moeda", "seleccione_moneda": "Selecionar", "parametros": "⚙️ Parâmetros", "cf": "Custos fixos", "cv": "Tarifa hora", "k": "Fator", "horas": "Horas", "devs": "Desenvolvedores", "semanas": "Semanas", "imprevistos": "Imprevistos (%)", "crecimiento": "Crescimento (%)", "sucesion": "Tipo", "aritmetica": "Aritmética", "geometrica": "Geométrica", "costo_base": "Custo base", "horas_base": "Horas", "desarrolladores": "Desenvolvedores", "k_efectivo": "k", "tab_curva": "📈 Curva", "tab_escenarios": "📊 Cenários", "tab_proyeccion": "📅 Projeção", "tab_desglose": "🔍 Detalhe", "tab_ahorro": "⏱️ Economia", "idioma": "🌐 Idioma"}
+    "中文": {
+        "titulo": "OPSP-Pyme", "subtitulo": "中小企业软件项目预算优化器",
+        "institucion": "机构：INACAP · 专业：编程分析师", "asignatura": "课程：函数与矩阵",
+        "integrantes": "团队：Thomas Vergara Fuentes · Tomas Moreno · Rigoberto Painel",
+        "modelo": "二次函数 · 数列 · 情景矩阵", "iniciar": "🚀 启动应用", "guia": "📖 快速指南",
+        "menu": "🏠 菜单", "guia_btn": "📖 指南", "presets": "💾 预设", "nombre_preset": "预设名称",
+        "guardar": "保存当前配置", "cargar": "加载预设", "moneda": "💱 货币", "seleccione_moneda": "选择货币",
+        "parametros": "⚙️ 参数", "cf": "固定成本 (Cf)", "cv": "小时费率 (cv)", "k": "基础复杂度因子 (k)",
+        "horas": "预计小时 (基准)", "devs": "开发人员数量", "semanas": "周数 / 冲刺",
+        "imprevistos": "意外费用 (%)", "crecimiento": "每周增长率 (%)", "sucesion": "数列类型",
+        "aritmetica": "等差数列", "geometrica": "等比数列", "costo_base": "基准成本",
+        "horas_base": "基准小时", "desarrolladores": "开发人员", "k_efectivo": "有效 k",
+        "tab_curva": "📈 曲线", "tab_escenarios": "📊 情景与偏差", "tab_proyeccion": "📅 预测",
+        "tab_desglose": "🔍 明细", "tab_ahorro": "⏱️ 时间节省", "idioma": "🌐 语言"
+    },
+    "हिन्दी": {
+        "titulo": "OPSP-Pyme", "subtitulo": "एसएमई के लिए सॉफ्टवेयर बजट ऑप्टिमाइज़र",
+        "institucion": "संस्थान: INACAP · करियर: प्रोग्रामिंग एनालिस्ट", "asignatura": "विषय: फलन और मैट्रिक्स",
+        "integrantes": "टीम: Thomas Vergara Fuentes · Tomas Moreno · Rigoberto Painel",
+        "modelo": "द्विघात फलन · अनुक्रम · परिदृश्य", "iniciar": "🚀 शुरू करें", "guia": "📖 त्वरित गाइड",
+        "menu": "🏠 मेनू", "guia_btn": "📖 गाइड", "presets": "💾 प्रीसेट", "nombre_preset": "प्रीसेट नाम",
+        "guardar": "सहेजें", "cargar": "लोड करें", "moneda": "💱 मुद्रा", "seleccione_moneda": "मुद्रा चुनें",
+        "parametros": "⚙️ पैरामीटर", "cf": "निश्चित लागत", "cv": "प्रति घंटा दर", "k": "जटिलता कारक",
+        "horas": "अनुमानित घंटे", "devs": "डेवलपर्स", "semanas": "सप्ताह", "imprevistos": "आकस्मिक (%)",
+        "crecimiento": "साप्ताहिक वृद्धि (%)", "sucesion": "अनुक्रम प्रकार", "aritmetica": "अंकगणितीय",
+        "geometrica": "ज्यामितीय", "costo_base": "आधार लागत", "horas_base": "आधार घंटे",
+        "desarrolladores": "डेवलपर्स", "k_efectivo": "प्रभावी k", "tab_curva": "📈 वक्र",
+        "tab_escenarios": "📊 परिदृश्य", "tab_proyeccion": "📅 प्रक्षेपण", "tab_desglose": "🔍 विवरण",
+        "tab_ahorro": "⏱️ समय बचत", "idioma": "🌐 भाषा"
+    },
+    "العربية": {
+        "titulo": "OPSP-Pyme", "subtitulo": "محسن ميزانية مشاريع البرمجيات",
+        "institucion": "المؤسسة: INACAP", "asignatura": "المادة: الدوال والمصفوفات",
+        "integrantes": "الفريق: Thomas Vergara Fuentes · Tomas Moreno · Rigoberto Painel",
+        "modelo": "دوال تربيعية · متتاليات", "iniciar": "🚀 بدء", "guia": "📖 دليل",
+        "menu": "🏠 القائمة", "guia_btn": "📖 الدليل", "presets": "💾 إعدادات", "nombre_preset": "الاسم",
+        "guardar": "حفظ", "cargar": "تحميل", "moneda": "💱 العملة", "seleccione_moneda": "اختر العملة",
+        "parametros": "⚙️ المعاملات", "cf": "التكاليف الثابتة", "cv": "السعر بالساعة", "k": "عامل التعقيد",
+        "horas": "الساعات", "devs": "المطورون", "semanas": "الأسابيع", "imprevistos": "الطوارئ (%)",
+        "crecimiento": "النمو (%)", "sucesion": "نوع المتتالية", "aritmetica": "حسابية",
+        "geometrica": "هندسية", "costo_base": "التكلفة الأساسية", "horas_base": "الساعات",
+        "desarrolladores": "المطورون", "k_efectivo": "k الفعال", "tab_curva": "📈 المنحنى",
+        "tab_escenarios": "📊 السيناريوهات", "tab_proyeccion": "📅 الإسقاط", "tab_desglose": "🔍 التفصيل",
+        "tab_ahorro": "⏱️ توفير الوقت", "idioma": "🌐 اللغة"
+    },
+    "Français": {
+        "titulo": "OPSP-Pyme", "subtitulo": "Optimiseur de budgets pour projets logiciels",
+        "institucion": "Institution : INACAP · Carrière : Analyste Programmeur", "asignatura": "Matière : Fonctions et Matrices",
+        "integrantes": "Équipe : Thomas Vergara Fuentes · Tomas Moreno · Rigoberto Painel",
+        "modelo": "Fonctions quadratiques · Suites · Matrices", "iniciar": "🚀 Démarrer", "guia": "📖 Guide",
+        "menu": "🏠 Menu", "guia_btn": "📖 Guide", "presets": "💾 Préréglages", "nombre_preset": "Nom",
+        "guardar": "Enregistrer", "cargar": "Charger", "moneda": "💱 Devise", "seleccione_moneda": "Sélectionner",
+        "parametros": "⚙️ Paramètres", "cf": "Coûts fixes", "cv": "Tarif horaire", "k": "Facteur k",
+        "horas": "Heures estimées", "devs": "Développeurs", "semanas": "Semaines", "imprevistos": "Imprévus (%)",
+        "crecimiento": "Croissance (%)", "sucesion": "Type de suite", "aritmetica": "Arithmétique",
+        "geometrica": "Géométrique", "costo_base": "Coût de base", "horas_base": "Heures",
+        "desarrolladores": "Développeurs", "k_efectivo": "k effectif", "tab_curva": "📈 Courbe",
+        "tab_escenarios": "📊 Scénarios", "tab_proyeccion": "📅 Projection", "tab_desglose": "🔍 Détail",
+        "tab_ahorro": "⏱️ Gain de temps", "idioma": "🌐 Langue"
+    },
+    "বাংলা": {
+        "titulo": "OPSP-Pyme", "subtitulo": "এসএমই সফটওয়্যার বাজেট অপটিমাইজার",
+        "institucion": "প্রতিষ্ঠান: INACAP", "asignatura": "বিষয়: ফাংশন এবং ম্যাট্রিক্স",
+        "integrantes": "টিম: Thomas Vergara Fuentes · Tomas Moreno · Rigoberto Painel",
+        "modelo": "দ্বিঘাত ফাংশন · অনুক্রম", "iniciar": "🚀 শুরু করুন", "guia": "📖 গাইড",
+        "menu": "🏠 মেনু", "guia_btn": "📖 গাইড", "presets": "💾 প্রিসেট", "nombre_preset": "নাম",
+        "guardar": "সংরক্ষণ", "cargar": "লোড", "moneda": "💱 মুদ্রা", "seleccione_moneda": "নির্বাচন করুন",
+        "parametros": "⚙️ প্যারামিটার", "cf": "স্থির খরচ", "cv": "প্রতি ঘণ্টা হার", "k": "জটিলতা ফ্যাক্টর",
+        "horas": "আনুমানিক ঘণ্টা", "devs": "ডেভেলপার", "semanas": "সপ্তাহ", "imprevistos": "অপ্রত্যাশিত (%)",
+        "crecimiento": "সাপ্তাহিক বৃদ্ধি (%)", "sucesion": "অনুক্রমের ধরন", "aritmetica": "গাণিতিক",
+        "geometrica": "জ্যামিতিক", "costo_base": "বেস খরচ", "horas_base": "বেস ঘণ্টা",
+        "desarrolladores": "ডেভেলপার", "k_efectivo": "কার্যকর k", "tab_curva": "📈 বক্ররেখা",
+        "tab_escenarios": "📊 দৃশ্যকল্প", "tab_proyeccion": "📅 প্রক্ষেপণ", "tab_desglose": "🔍 বিবরণ",
+        "tab_ahorro": "⏱️ সময় সাশ্রয়", "idioma": "🌐 ভাষা"
+    },
+    "Português": {
+        "titulo": "OPSP-Pyme", "subtitulo": "Otimizador de Orçamentos para Projetos de Software",
+        "institucion": "Instituição: INACAP · Carreira: Analista de Programação", "asignatura": "Disciplina: Funções e Matrizes",
+        "integrantes": "Equipe: Thomas Vergara Fuentes · Tomas Moreno · Rigoberto Painel",
+        "modelo": "Funções quadráticas · Sequências · Matrizes", "iniciar": "🚀 Iniciar", "guia": "📖 Guia",
+        "menu": "🏠 Menu", "guia_btn": "📖 Guia", "presets": "💾 Predefinições", "nombre_preset": "Nome",
+        "guardar": "Salvar", "cargar": "Carregar", "moneda": "💱 Moeda", "seleccione_moneda": "Selecionar",
+        "parametros": "⚙️ Parâmetros", "cf": "Custos fixos", "cv": "Tarifa por hora", "k": "Fator k",
+        "horas": "Horas estimadas", "devs": "Desenvolvedores", "semanas": "Semanas", "imprevistos": "Imprevistos (%)",
+        "crecimiento": "Crescimento (%)", "sucesion": "Tipo de sequência", "aritmetica": "Aritmética",
+        "geometrica": "Geométrica", "costo_base": "Custo Base", "horas_base": "Horas Base",
+        "desarrolladores": "Desenvolvedores", "k_efectivo": "k efetivo", "tab_curva": "📈 Curva",
+        "tab_escenarios": "📊 Cenários", "tab_proyeccion": "📅 Projeção", "tab_desglose": "🔍 Detalhamento",
+        "tab_ahorro": "⏱️ Economia de Tempo", "idioma": "🌐 Idioma"
+    }
 }
 
 st.set_page_config(page_title="OPSP-Pyme", page_icon="📊", layout="wide", initial_sidebar_state="expanded")
@@ -129,7 +213,8 @@ if st.session_state.get("mostrar_tutorial", False):
     texto_guia = guia_textos.get(st.session_state.idioma, guia_textos["Español"])
     with st.expander("📖 " + t.get("guia", "Guía"), expanded=True):
         st.markdown(texto_guia)
-        if st.button("Cerrar" if st.session_state.idioma == "Español" else "Close"):
+        cerrar = {"Español": "Cerrar", "English": "Close", "Français": "Fermer", "Português": "Fechar"}.get(st.session_state.idioma, "Cerrar")
+        if st.button(cerrar):
             st.session_state.mostrar_tutorial = False
             st.rerun()
 
