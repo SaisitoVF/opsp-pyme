@@ -58,8 +58,51 @@ TRADUCCIONES = {
 st.set_page_config(page_title="OPSP-Pyme", page_icon="📊", layout="wide", initial_sidebar_state="expanded")
 
 if "idioma" not in st.session_state: st.session_state.idioma = "Español"
-if "mostrar_inicio" not in st.session_state: st.session_state.mostrar_inicio = True
-if "presets" not in st.session_state:
+if "mostrar_tutorial" not in st.session_state:
+    st.session_state.mostrar_tutorial = False
+
+# Guía interactiva
+if st.session_state.get("mostrar_tutorial", False):
+    with st.expander("📖 Guía paso a paso de OPSP-Pyme", expanded=True):
+        st.markdown("""
+        ### Bienvenido a la guía interactiva
+
+        Esta herramienta estima y proyecta los costos de un proyecto de software usando un modelo matemático.
+
+        **Paso 1 – Parámetros (barra lateral)**  
+        - **Costos fijos (Cf):** Gastos que no dependen de las horas (nube, licencias, dominio).  
+        - **Tarifa por hora (cv):** Valor hora del desarrollador.  
+        - **Factor k:** Coeficiente del término cuadrático (complejidad y coordinación).  
+        - **Horas estimadas:** Esfuerzo total del escenario base.  
+        - **Número de desarrolladores:** Afecta el factor de coordinación y el costo.  
+        - **Semanas / Imprevistos / Crecimiento:** Ajustan la proyección y los escenarios.
+
+        **Paso 2 – Métricas superiores**  
+        Muestran el costo base, horas, desarrolladores y el *k efectivo* actual.
+
+        **Paso 3 – Pestañas**  
+        - **Curva:** Visualiza la función \( C(x) = C_f + c_v x + k x^2 \).  
+        - **Escenarios y Desvío:** Compara 4 escenarios y muestra la diferencia respecto al base.  
+        - **Proyección:** Acumulado semana a semana (sucesión aritmética o geométrica).  
+        - **Desglose:** Separa costos fijos, lineales, cuadráticos e imprevistos.  
+        - **Ahorro de Tiempo:** Estima horas administrativas liberadas.
+
+        **Paso 4 – Otras funciones**  
+        - **Presets:** Guarde y cargue configuraciones.  
+        - **Moneda:** Cambie la divisa de visualización.  
+        - **Idioma:** Cambie el idioma de la interfaz.  
+        - **Exportar:** Descargue la matriz de escenarios en CSV.
+
+        Pase el mouse sobre los campos de la barra lateral para ver ayudas adicionales.
+        """)
+        if st.button("Cerrar guía"):
+            st.session_state.mostrar_tutorial = False
+            st.rerun()
+
+# Botón de guía en sidebar
+if st.sidebar.button("📖 Guía paso a paso"):
+    st.session_state.mostrar_tutorial = True
+    st.rerun()
     st.session_state.presets = {"Caso de estudio": {"cf": 350000, "cv": 18000, "k": 25.0, "horas": 120, "devs": 2, "semanas": 6, "imprevistos": 20, "crecimiento": 5}}
 
 t = TRADUCCIONES[st.session_state.idioma]
@@ -78,6 +121,10 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.sidebar.selectbox(t["idioma"], list(TRADUCCIONES.keys()), key="idioma")
+
+if st.sidebar.button("📖 Guía paso a paso"):
+    st.session_state.mostrar_tutorial = True
+    st.rerun()
 
 if st.session_state.mostrar_inicio:
     st.markdown(f"""
