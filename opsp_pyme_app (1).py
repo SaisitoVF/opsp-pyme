@@ -99,12 +99,6 @@ if st.session_state.get("mostrar_tutorial", False):
             st.session_state.mostrar_tutorial = False
             st.rerun()
 
-# Botón de guía en sidebar
-if st.sidebar.button("📖 Guía paso a paso"):
-    st.session_state.mostrar_tutorial = True
-    st.rerun()
-    st.session_state.presets = {"Caso de estudio": {"cf": 350000, "cv": 18000, "k": 25.0, "horas": 120, "devs": 2, "semanas": 6, "imprevistos": 20, "crecimiento": 5}}
-
 t = TRADUCCIONES[st.session_state.idioma]
 
 st.markdown("""
@@ -122,7 +116,8 @@ st.markdown("""
 
 st.sidebar.selectbox(t["idioma"], list(TRADUCCIONES.keys()), key="idioma")
 
-if st.sidebar.button("📖 Guía paso a paso"):
+# Botón de guía (solo una vez)
+if st.sidebar.button("📖 Guía paso a paso", key="btn_guia"):
     st.session_state.mostrar_tutorial = True
     st.rerun()
 
