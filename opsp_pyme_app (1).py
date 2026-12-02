@@ -295,11 +295,12 @@ with tab1:
     fig.update_layout(
         template="plotly_dark", height=520, hovermode="x unified",
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.4)",
-        xaxis_title="Horas de esfuerzo", yaxis_title="Costo total",
+        xaxis_title="Hours of effort" if st.session_state.idioma == "English" else "Horas de esfuerzo",
+        yaxis_title="Total cost" if st.session_state.idioma == "English" else "Costo total",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
     )
     st.plotly_chart(fig, use_container_width=True)
-    st.caption(f"k efectivo actual: {k_efectivo:.2f}  |  Factor de coordinación: {factor_coordinacion:.2f}")
+    st.caption(f"{'Effective k' if st.session_state.idioma == 'English' else 'k efectivo actual'}: {k_efectivo:.2f}  |  {'Coordination factor' if st.session_state.idioma == 'English' else 'Factor de coordinación'}: {factor_coordinacion:.2f}")
 
 with tab2:
     st.subheader(t["tab_escenarios"])
@@ -308,7 +309,7 @@ with tab2:
     figb.update_layout(
         template="plotly_dark", height=500, showlegend=False,
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.4)",
-        yaxis_title="Costo Total"
+        yaxis_title="Total Cost" if st.session_state.idioma == "English" else "Costo Total"
     )
     st.plotly_chart(figb, use_container_width=True)
     st.dataframe(
@@ -340,13 +341,16 @@ with tab3:
     figa.update_layout(
         template="plotly_dark", height=520,
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.4)",
-        xaxis_title="Semana / Sprint", yaxis_title="Costo acumulado",
+        xaxis_title="Week / Sprint" if st.session_state.idioma == "English" else "Semana / Sprint",
+        yaxis_title="Accumulated cost" if st.session_state.idioma == "English" else "Costo acumulado",
         hovermode="x unified",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
     )
     st.plotly_chart(figa, use_container_width=True)
-    tipo_txt = "aritmética" if tipo_sucesion == t["aritmetica"] else "geométrica"
-    st.caption(f"Proyección con sucesión {tipo_txt} · Crecimiento semanal: {crecimiento_semanal}%")
+    tipo_txt = "arithmetic" if tipo_sucesion == t["aritmetica"] else "geometric"
+    if st.session_state.idioma == "Español":
+        tipo_txt = "aritmética" if tipo_sucesion == t["aritmetica"] else "geométrica"
+    st.caption(f"{'Projection with' if st.session_state.idioma == 'English' else 'Proyección con sucesión'} {tipo_txt} · {'Weekly growth' if st.session_state.idioma == 'English' else 'Crecimiento semanal'}: {crecimiento_semanal}%")
 
 with tab4:
     st.subheader(t["tab_desglose"])
