@@ -97,72 +97,7 @@ if "presets" not in st.session_state:
 
 t = TRADUCCIONES[st.session_state.idioma]
 
-# Guía interactiva (ahora multiidioma)
-if st.session_state.get("mostrar_tutorial", False):
-    guia_textos = {
-        "Español": """
-        ### Bienvenido a la guía interactiva
-
-        Esta herramienta estima y proyecta los costos de un proyecto de software usando un modelo matemático.
-
-        **Paso 1 – Parámetros (barra lateral)**  
-        - **Costos fijos (Cf):** Gastos que no dependen de las horas (nube, licencias, dominio).  
-        - **Tarifa por hora (cv):** Valor hora del desarrollador.  
-        - **Factor k:** Coeficiente del término cuadrático (complejidad y coordinación).  
-        - **Horas estimadas:** Esfuerzo total del escenario base.  
-        - **Número de desarrolladores:** Afecta el factor de coordinación y el costo.  
-        - **Semanas / Imprevistos / Crecimiento:** Ajustan la proyección y los escenarios.
-
-        **Paso 2 – Métricas superiores**  
-        Muestran el costo base, horas, desarrolladores y el *k efectivo* actual.
-
-        **Paso 3 – Pestañas**  
-        - **Curva:** Visualiza la función \( C(x) = C_f + c_v x + k x^2 \).  
-        - **Escenarios y Desvío:** Compara 4 escenarios y muestra la diferencia respecto al base.  
-        - **Proyección:** Acumulado semana a semana (sucesión aritmética o geométrica).  
-        - **Desglose:** Separa costos fijos, lineales, cuadráticos e imprevistos.  
-        - **Ahorro de Tiempo:** Estima horas administrativas liberadas.
-
-        **Paso 4 – Otras funciones**  
-        - **Presets:** Guarde y cargue configuraciones.  
-        - **Moneda:** Cambie la divisa de visualización.  
-        - **Idioma:** Cambie el idioma de la interfaz.  
-        - **Exportar:** Descargue la matriz de escenarios en CSV.
-        """,
-        "English": """
-        ### Welcome to the interactive guide
-
-        This tool estimates and projects software project costs using a mathematical model.
-
-        **Step 1 – Parameters (sidebar)**  
-        - **Fixed costs (Cf):** Expenses independent of hours.  
-        - **Hourly rate (cv):** Developer hourly value.  
-        - **Factor k:** Quadratic term coefficient.  
-        - **Estimated hours:** Total effort for the base scenario.  
-        - **Number of developers:** Affects coordination factor and cost.  
-        - **Weeks / Contingency / Growth:** Adjust projection and scenarios.
-
-        **Step 2 – Top metrics**  
-        Show base cost, hours, developers and current effective *k*.
-
-        **Step 3 – Tabs**  
-        - **Curve:** Visualizes the cost function.  
-        - **Scenarios & Deviation:** Compares 4 scenarios.  
-        - **Projection:** Weekly accumulated cost.  
-        - **Breakdown:** Separates fixed, linear and quadratic costs.  
-        - **Time Savings:** Estimates freed administrative hours.
-
-        **Step 4 – Other features**  
-        Presets, currency, language and CSV export.
-        """
-    }
-    texto_guia = guia_textos.get(st.session_state.idioma, guia_textos["Español"])
-    with st.expander("📖 " + t.get("guia", "Guía"), expanded=True):
-        st.markdown(texto_guia)
-        cerrar = "Cerrar" if st.session_state.idioma == "Español" else "Close"
-        if st.button(cerrar):
-            st.session_state.mostrar_tutorial = False
-            st.rerun()
+# (Guía interactiva eliminada)
 
 st.markdown("""
 <style>
@@ -179,10 +114,7 @@ st.markdown("""
 
 st.sidebar.selectbox(t["idioma"], list(TRADUCCIONES.keys()), key="idioma")
 
-# Botón de guía
-if st.sidebar.button("📖 " + t.get("guia", "Guía"), key="btn_guia"):
-    st.session_state.mostrar_tutorial = True
-    st.rerun()
+# (Guía eliminada – ahora se usan tooltips en cada control)
 
 if st.session_state.mostrar_inicio:
     st.markdown(f"""
@@ -238,15 +170,42 @@ def formatear(v): return f"{simbolo}{v*tasa:,.0f}" if moneda=="CLP" else f"{simb
 
 st.sidebar.markdown("---")
 st.sidebar.header(t["parametros"])
-cf = st.sidebar.number_input(f"{t['cf']} [{moneda}]", value=st.session_state.get("cf_val",350000), step=10000, key="cf_val")
-cv = st.sidebar.number_input(f"{t['cv']} [{moneda}]", value=st.session_state.get("cv_val",18000), step=1000, key="cv_val")
-k = st.sidebar.number_input(t["k"], value=st.session_state.get("k_val",25.0), step=1.0, key="k_val")
-horas_base = st.sidebar.number_input(t["horas"], value=st.session_state.get("horas_val",120), step=10, key="horas_val")
-num_desarrolladores = st.sidebar.number_input(t["devs"], value=st.session_state.get("devs_val",2), min_value=1, step=1, key="devs_val")
-semanas = st.sidebar.slider(t["semanas"], 4, 24, st.session_state.get("sem_val",6), key="sem_val")
-imprevistos_pct = st.sidebar.slider(t["imprevistos"], 0, 50, st.session_state.get("imp_val",20), key="imp_val")
-crecimiento_semanal = st.sidebar.slider(t["crecimiento"], 0, 15, st.session_state.get("crec_val",5), key="crec_val")
-tipo_sucesion = st.sidebar.radio(t["sucesion"], [t["aritmetica"], t["geometrica"]])
+cf = st.sidebar.number_input(
+    f"{t['cf']} [{moneda}]", value=st.session_state.get("cf_val",350000), step=10000, key="cf_val",
+    help="Costos que no dependen de las horas (nube, licencias, dominio)." if st.session_state.idioma == "Español" else "Costs that do not depend on hours (cloud, licenses, domain)."
+)
+cv = st.sidebar.number_input(
+    f"{t['cv']} [{moneda}]", value=st.session_state.get("cv_val",18000), step=1000, key="cv_val",
+    help="Valor hora promedio del desarrollador." if st.session_state.idioma == "Español" else "Average hourly rate of the developer."
+)
+k = st.sidebar.number_input(
+    t["k"], value=st.session_state.get("k_val",25.0), step=1.0, key="k_val",
+    help="Coeficiente del término cuadrático. Representa complejidad y coordinación." if st.session_state.idioma == "Español" else "Coefficient of the quadratic term. Represents complexity and coordination."
+)
+horas_base = st.sidebar.number_input(
+    t["horas"], value=st.session_state.get("horas_val",120), step=10, key="horas_val",
+    help="Total de horas-hombre del escenario base." if st.session_state.idioma == "Español" else "Total person-hours of the base scenario."
+)
+num_desarrolladores = st.sidebar.number_input(
+    t["devs"], value=st.session_state.get("devs_val",2), min_value=1, step=1, key="devs_val",
+    help="Aumenta el factor de coordinación (canales de comunicación)." if st.session_state.idioma == "Español" else "Increases the coordination factor (communication channels)."
+)
+semanas = st.sidebar.slider(
+    t["semanas"], 4, 24, st.session_state.get("sem_val",6), key="sem_val",
+    help="Duración estimada del proyecto en periodos." if st.session_state.idioma == "Español" else "Estimated project duration in periods."
+)
+imprevistos_pct = st.sidebar.slider(
+    t["imprevistos"], 0, 50, st.session_state.get("imp_val",20), key="imp_val",
+    help="Porcentaje de contingencia (en Pymes suele estar entre 15% y 30%)." if st.session_state.idioma == "Español" else "Contingency percentage (typically 15% to 30% in SMEs)."
+)
+crecimiento_semanal = st.sidebar.slider(
+    t["crecimiento"], 0, 15, st.session_state.get("crec_val",5), key="crec_val",
+    help="Tasa de crecimiento del gasto semanal para la sucesión." if st.session_state.idioma == "Español" else "Weekly cost growth rate for the sequence."
+)
+tipo_sucesion = st.sidebar.radio(
+    t["sucesion"], [t["aritmetica"], t["geometrica"]],
+    help="Aritmética: incremento constante. Geométrica: crecimiento porcentual." if st.session_state.idioma == "Español" else "Arithmetic: constant increase. Geometric: percentage growth."
+)
 
 factor_coordinacion = 1 + (num_desarrolladores * (num_desarrolladores - 1) / 20)
 k_efectivo = k * factor_coordinacion
