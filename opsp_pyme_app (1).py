@@ -252,12 +252,20 @@ factor_coordinacion = 1 + (num_desarrolladores * (num_desarrolladores - 1) / 20)
 k_efectivo = k * factor_coordinacion
 def calcular_costo(x, cf, cv, k_eff): return cf + cv * x + k_eff * (x ** 2)
 
-escenarios = {
-    "Optimista": {"factor_horas": 0.80, "imprevistos": imprevistos_pct * 0.5},
-    "Base (Esperado)": {"factor_horas": 1.00, "imprevistos": imprevistos_pct},
-    "Contingencia Moderada": {"factor_horas": 1.20, "imprevistos": imprevistos_pct * 1.2},
-    "Pesimista / Alto Riesgo": {"factor_horas": 1.40, "imprevistos": imprevistos_pct * 1.5}
-}
+if st.session_state.idioma == "English":
+    escenarios = {
+        "Optimistic": {"factor_horas": 0.80, "imprevistos": imprevistos_pct * 0.5},
+        "Base (Expected)": {"factor_horas": 1.00, "imprevistos": imprevistos_pct},
+        "Moderate Contingency": {"factor_horas": 1.20, "imprevistos": imprevistos_pct * 1.2},
+        "Pessimistic / High Risk": {"factor_horas": 1.40, "imprevistos": imprevistos_pct * 1.5}
+    }
+else:
+    escenarios = {
+        "Optimista": {"factor_horas": 0.80, "imprevistos": imprevistos_pct * 0.5},
+        "Base (Esperado)": {"factor_horas": 1.00, "imprevistos": imprevistos_pct},
+        "Contingencia Moderada": {"factor_horas": 1.20, "imprevistos": imprevistos_pct * 1.2},
+        "Pesimista / Alto Riesgo": {"factor_horas": 1.40, "imprevistos": imprevistos_pct * 1.5}
+    }
 resultados = []
 costo_base_ref = calcular_costo(horas_base, cf, cv, k_efectivo) * (1 + imprevistos_pct / 100)
 for nombre, datos in escenarios.items():
