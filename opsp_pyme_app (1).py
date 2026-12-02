@@ -65,10 +65,10 @@ if "presets" not in st.session_state:
         "Caso de estudio": {"cf": 350000, "cv": 18000, "k": 25.0, "horas": 120, "devs": 2, "semanas": 6, "imprevistos": 20, "crecimiento": 5}
     }
 
-# Guía interactiva
+# Guía interactiva (ahora multiidioma)
 if st.session_state.get("mostrar_tutorial", False):
-    with st.expander("📖 Guía paso a paso de OPSP-Pyme", expanded=True):
-        st.markdown("""
+    guia_textos = {
+        "Español": """
         ### Bienvenido a la guía interactiva
 
         Esta herramienta estima y proyecta los costos de un proyecto de software usando un modelo matemático.
@@ -96,10 +96,38 @@ if st.session_state.get("mostrar_tutorial", False):
         - **Moneda:** Cambie la divisa de visualización.  
         - **Idioma:** Cambie el idioma de la interfaz.  
         - **Exportar:** Descargue la matriz de escenarios en CSV.
+        """,
+        "English": """
+        ### Welcome to the interactive guide
 
-        Pase el mouse sobre los campos de la barra lateral para ver ayudas adicionales.
-        """)
-        if st.button("Cerrar guía"):
+        This tool estimates and projects software project costs using a mathematical model.
+
+        **Step 1 – Parameters (sidebar)**  
+        - **Fixed costs (Cf):** Expenses independent of hours.  
+        - **Hourly rate (cv):** Developer hourly value.  
+        - **Factor k:** Quadratic term coefficient.  
+        - **Estimated hours:** Total effort for the base scenario.  
+        - **Number of developers:** Affects coordination factor and cost.  
+        - **Weeks / Contingency / Growth:** Adjust projection and scenarios.
+
+        **Step 2 – Top metrics**  
+        Show base cost, hours, developers and current effective *k*.
+
+        **Step 3 – Tabs**  
+        - **Curve:** Visualizes the cost function.  
+        - **Scenarios & Deviation:** Compares 4 scenarios.  
+        - **Projection:** Weekly accumulated cost.  
+        - **Breakdown:** Separates fixed, linear and quadratic costs.  
+        - **Time Savings:** Estimates freed administrative hours.
+
+        **Step 4 – Other features**  
+        Presets, currency, language and CSV export.
+        """
+    }
+    texto_guia = guia_textos.get(st.session_state.idioma, guia_textos["Español"])
+    with st.expander("📖 " + t.get("guia", "Guía"), expanded=True):
+        st.markdown(texto_guia)
+        if st.button("Cerrar" if st.session_state.idioma == "Español" else "Close"):
             st.session_state.mostrar_tutorial = False
             st.rerun()
 
@@ -120,8 +148,8 @@ st.markdown("""
 
 st.sidebar.selectbox(t["idioma"], list(TRADUCCIONES.keys()), key="idioma")
 
-# Botón de guía (solo una vez)
-if st.sidebar.button("📖 Guía paso a paso", key="btn_guia"):
+# Botón de guía
+if st.sidebar.button("📖 " + t.get("guia", "Guía"), key="btn_guia"):
     st.session_state.mostrar_tutorial = True
     st.rerun()
 
