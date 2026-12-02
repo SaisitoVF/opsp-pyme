@@ -187,16 +187,33 @@ with tab1:
         fig.add_trace(go.Scatter(x=[row["Horas"]], y=[calcular_costo(row["Horas"], cf, cv, k_efectivo)],
                                  mode='markers+text', name=row["Escenario"], marker=dict(size=13, color=colores[i]),
                                  text=[row["Escenario"]], textposition="top center"))
-    fig.update_layout(template="plotly_dark", height=500, hovermode="x unified", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.35)")
+    fig.update_layout(
+        template="plotly_dark", height=520, hovermode="x unified",
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.4)",
+        xaxis_title="Horas de esfuerzo", yaxis_title="Costo total",
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+    )
     st.plotly_chart(fig, use_container_width=True)
+    st.caption(f"k efectivo actual: {k_efectivo:.2f}  |  Factor de coordinación: {factor_coordinacion:.2f}")
 
 with tab2:
     st.subheader(t["tab_escenarios"])
     figb = px.bar(df_escenarios, x="Escenario", y="Costo Total", color="Escenario", color_discrete_sequence=colores, text="Costo Total")
     figb.update_traces(texttemplate='$%{text:,.0f}', textposition='outside')
-    figb.update_layout(template="plotly_dark", height=480, showlegend=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.35)")
+    figb.update_layout(
+        template="plotly_dark", height=500, showlegend=False,
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.4)",
+        yaxis_title="Costo Total"
+    )
     st.plotly_chart(figb, use_container_width=True)
-    st.dataframe(df_escenarios.style.format({"Costo sin imprevistos": lambda x: formatear(x), "Costo Total": lambda x: formatear(x), "Desvío vs Base": lambda x: formatear(x)}), use_container_width=True, hide_index=True)
+    st.dataframe(
+        df_escenarios.style.format({
+            "Costo sin imprevistos": lambda x: formatear(x),
+            "Costo Total": lambda x: formatear(x),
+            "Desvío vs Base": lambda x: formatear(x)
+        }).background_gradient(subset=["Desvío (%)"], cmap="RdYlGn_r"),
+        use_container_width=True, hide_index=True
+    )
     csv = df_escenarios.to_csv(index=False).encode('utf-8')
     st.download_button("📥 CSV", csv, "OPSP_Escenarios.csv", "text/csv")
 
@@ -215,8 +232,16 @@ with tab3:
             r = 1 + (crecimiento_semanal / 100)
             costos = a1 * (r ** (sem-1))
         figa.add_trace(go.Scatter(x=sem, y=np.cumsum(costos), mode='lines+markers', name=row["Escenario"], line=dict(color=colores[i], width=3)))
-    figa.update_layout(template="plotly_dark", height=500, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.35)", xaxis_title="Semana", yaxis_title="Acumulado")
+    figa.update_layout(
+        template="plotly_dark", height=520,
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.4)",
+        xaxis_title="Semana / Sprint", yaxis_title="Costo acumulado",
+        hovermode="x unified",
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+    )
     st.plotly_chart(figa, use_container_width=True)
+    tipo_txt = "aritmética" if tipo_sucesion == t["aritmetica"] else "geométrica"
+    st.caption(f"Proyección con sucesión {tipo_txt} · Crecimiento semanal: {crecimiento_semanal}%")
 
 with tab4:
     st.subheader(t["tab_desglose"])
