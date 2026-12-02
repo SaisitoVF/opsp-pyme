@@ -211,7 +211,7 @@ with tab2:
             "Costo sin imprevistos": lambda x: formatear(x),
             "Costo Total": lambda x: formatear(x),
             "Desvío vs Base": lambda x: formatear(x)
-        }).background_gradient(subset=["Desvío (%)"], cmap="RdYlGn_r"),
+        }),
         use_container_width=True, hide_index=True
     )
     csv = df_escenarios.to_csv(index=False).encode('utf-8')
