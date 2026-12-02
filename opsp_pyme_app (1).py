@@ -58,8 +58,12 @@ TRADUCCIONES = {
 st.set_page_config(page_title="OPSP-Pyme", page_icon="📊", layout="wide", initial_sidebar_state="expanded")
 
 if "idioma" not in st.session_state: st.session_state.idioma = "Español"
-if "mostrar_tutorial" not in st.session_state:
-    st.session_state.mostrar_tutorial = False
+if "mostrar_inicio" not in st.session_state: st.session_state.mostrar_inicio = True
+if "mostrar_tutorial" not in st.session_state: st.session_state.mostrar_tutorial = False
+if "presets" not in st.session_state:
+    st.session_state.presets = {
+        "Caso de estudio": {"cf": 350000, "cv": 18000, "k": 25.0, "horas": 120, "devs": 2, "semanas": 6, "imprevistos": 20, "crecimiento": 5}
+    }
 
 # Guía interactiva
 if st.session_state.get("mostrar_tutorial", False):
