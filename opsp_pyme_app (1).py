@@ -65,6 +65,8 @@ if "presets" not in st.session_state:
         "Caso de estudio": {"cf": 350000, "cv": 18000, "k": 25.0, "horas": 120, "devs": 2, "semanas": 6, "imprevistos": 20, "crecimiento": 5}
     }
 
+t = TRADUCCIONES[st.session_state.idioma]
+
 # Guía interactiva (ahora multiidioma)
 if st.session_state.get("mostrar_tutorial", False):
     guia_textos = {
@@ -130,8 +132,6 @@ if st.session_state.get("mostrar_tutorial", False):
         if st.button("Cerrar" if st.session_state.idioma == "Español" else "Close"):
             st.session_state.mostrar_tutorial = False
             st.rerun()
-
-t = TRADUCCIONES[st.session_state.idioma]
 
 st.markdown("""
 <style>
