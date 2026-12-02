@@ -366,18 +366,33 @@ with tab4:
     cuad = k_efectivo * (horas_base ** 2)
     sin = calcular_costo(horas_base, cf, cv, k_efectivo)
     imp = sin * (imprevistos_pct / 100)
-    desg = pd.DataFrame({"Componente": ["Cf", "cv·x", "k·x²", "Subtotal", f"Imprevistos {imprevistos_pct}%", "Total"],
-                         "Valor": [cf, lin, cuad, sin, imp, sin+imp]})
-    st.dataframe(desg.style.format({"Valor": lambda x: formatear(x)}), use_container_width=True, hide_index=True)
-    st.info(f"k efectivo = {k_efectivo:.1f}")
+    if st.session_state.idioma == "English":
+        desg = pd.DataFrame({
+            "Component": ["Fixed costs (Cf)", "Linear term (cv·x)", "Quadratic term (k·x²)", "Subtotal", f"Contingency {imprevistos_pct}%", "Total"],
+            "Value": [cf, lin, cuad, sin, imp, sin+imp]
+        })
+    else:
+        desg = pd.DataFrame({
+            "Componente": ["Costos fijos (Cf)", "Término lineal (cv·x)", "Término cuadrático (k·x²)", "Subtotal", f"Imprevistos {imprevistos_pct}%", "Total"],
+            "Valor": [cf, lin, cuad, sin, imp, sin+imp]
+        })
+    col_val = "Value" if st.session_state.idioma == "English" else "Valor"
+    st.dataframe(desg.style.format({col_val: lambda x: formatear(x)}), use_container_width=True, hide_index=True)
+    st.info(f"{'Effective k' if st.session_state.idioma == 'English' else 'k efectivo'} = {k_efectivo:.1f}")
 
 with tab5:
     st.subheader(t["tab_ahorro"])
-    st.markdown("Estimación de horas administrativas liberadas al automatizar procesos.")
-    horas_m = st.slider("Horas semanales manuales", 5, 25, 12)
-    red = st.slider("Reducción estimada (%)", 50, 90, 75)
-    lib = horas_m * red / 100
-    st.metric("Horas liberadas / semana", f"{lib:.1f} h")
-    st.metric("Horas liberadas / mes", f"{lib*4:.0f} h")
+    if st.session_state.idioma == "English":
+        st.markdown("Estimation of administrative hours freed by automating processes.")
+        horas_m = st.slider("Current weekly manual hours", 5, 25, 12)
+        red = st.slider("Estimated reduction (%)", 50, 90, 75)
+        st.metric("Hours freed per week", f"{horas_m * red / 100:.1f} h")
+        st.metric("Hours freed per month", f"{horas_m * red / 100 * 4:.0f} h")
+    else:
+        st.markdown("Estimación de horas administrativas liberadas al automatizar procesos.")
+        horas_m = st.slider("Horas semanales manuales", 5, 25, 12)
+        red = st.slider("Reducción estimada (%)", 50, 90, 75)
+        st.metric("Horas liberadas / semana", f"{horas_m * red / 100:.1f} h")
+        st.metric("Horas liberadas / mes", f"{horas_m * red / 100 * 4:.0f} h")
 
 st.caption("OPSP-Pyme · INACAP")
